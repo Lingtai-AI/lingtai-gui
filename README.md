@@ -1,3 +1,5 @@
+> **LingTaiWorkspace MVP:** This fork includes a runnable local bridge/web workspace in [`lingtai-mvp/`](lingtai-mvp/) and a standalone native Qt5 desktop shell in [`apps/lingtai_workspace/`](apps/lingtai_workspace/). Run `cd lingtai-mvp && python3 run.py --demo`, then build/start the Qt shell against its loopback URL. Both slices are isolated from Telegram's MTProto/session domain; deeper tdesktop integration remains future work. See [`LINGTAI.md`](LINGTAI.md).
+
 # [Telegram Desktop][telegram_desktop] – Official Messenger
 
 This is the complete source code and the build instructions for the official [Telegram][telegram] messenger desktop client, based on the [Telegram API][telegram_api] and the [MTProto][telegram_proto] secure protocol.

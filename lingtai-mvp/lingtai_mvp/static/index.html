@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>LingTaiWorkspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>
+          <div class="brand-name">LingTaiWorkspace</div>
+          <div class="brand-subtitle" data-i18n="isolatedMvp">Isolated GUI MVP</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="language-switcher" role="group" aria-label="Language">
+          <button class="language active" data-lang="en">EN</button>
+          <button class="language" data-lang="zh">中</button>
+          <button class="language" data-lang="wen">文</button>
+        </div>
+        <div id="status-pill" class="status-pill demo"><span class="status-dot"></span><span id="status-label">Demo fixture</span></div>
+        <button id="refresh-button" class="icon-button" title="Refresh" aria-label="Refresh">↻</button>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="LingTai workspace">
+      <aside class="conversation-sidebar">
+        <div class="sidebar-heading">
+          <div>
+            <p class="eyebrow" data-i18n="workspace">Workspace</p>
+            <h1 data-i18n="conversations">Conversations</h1>
+          </div>
+          <button class="compose-button" id="new-conversation" title="New conversation">＋</button>
+        </div>
+        <label class="search-box" for="conversation-filter">
+          <span aria-hidden="true">⌕</span>
+          <input id="conversation-filter" type="search" data-i18n-placeholder="searchChats" placeholder="Search conversations">
+          <kbd>⌘ K</kbd>
+        </label>
+        <nav id="conversation-list" class="conversation-list" aria-label="Conversations"></nav>
+        <div class="sidebar-footer">
+          <div class="mini-avatar">LY</div>
+          <div class="profile-copy"><strong>LingTai user</strong><span data-i18n="localWorkspace">Local workspace</span></div>
+          <button class="more-button" aria-label="More">•••</button>
+        </div>
+      </aside>
+
+      <section class="chat-pane">
+        <header id="chat-header" class="chat-header"></header>
+        <div id="message-history" class="message-history" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <div id="attachment-preview" class="attachment-preview hidden"></div>
+          <form id="composer" class="composer">
+            <button type="button" id="attach-button" class="composer-icon" title="Add local document" aria-label="Add local document">＋</button>
+            <textarea id="message-input" rows="1" data-i18n-placeholder="writeMessage" placeholder="Write a message…"></textarea>
+            <button type="button" id="emoji-button" class="composer-icon" title="Emoji" aria-label="Emoji">☺</button>
+            <button type="submit" id="send-button" class="send-button" aria-label="Send">➤</button>
+          </form>
+          <div class="composer-hint"><span data-i18n="enterToSend">Enter to send</span><span>·</span><span data-i18n="bridgeLocalOnly">Bridge is local-only</span></div>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="inspector-heading">
+          <p class="eyebrow" data-i18n="liveContext">Live context</p>
+          <button class="more-button" aria-label="More">•••</button>
+        </div>
+        <section class="task-card card-surface">
+          <div class="card-heading"><div class="card-icon">◈</div><div><h2 data-i18n="taskCard">Task Card</h2><span id="task-source" class="muted">demo fixture</span></div><span id="task-state" class="state-chip running">Running</span></div>
+          <div id="task-card-content" class="task-card-content"></div>
+          <div class="progress-track"><div id="task-progress" class="progress-value" style="width: 68%"></div></div>
+          <div class="task-footer"><span data-i18n="updated">Updated</span><span id="task-updated">09:42</span></div>
+        </section>
+        <section class="connection-card card-surface">
+          <div class="card-heading"><div class="card-icon pale">⌁</div><div><h2 data-i18n="connection">Connection</h2><span data-i18n="bridgeStatus">Bridge status</span></div></div>
+          <div class="connection-row"><span class="connection-dot"></span><strong id="connection-title">Demo fixture</strong></div>
+          <p id="connection-detail" class="connection-detail">No external process is used in demo mode.</p>
+          <div class="tool-list"><span data-i18n="discoveredTools">Discovered tools</span><div id="tool-chips"></div></div>
+        </section>
+        <section class="file-card card-surface">
+          <div class="card-heading"><div class="card-icon pale">⌕</div><div><h2 data-i18n="localEntry">Local file entry</h2><span data-i18n="documentHint">Send an existing document</span></div></div>
+          <p data-i18n="fileDescription">Use an absolute path to attach a document through the MCP. LingTai never copies or deletes it.</p>
+          <label class="file-path-label" for="file-path" data-i18n="absolutePath">Absolute local path</label>
+          <input id="file-path" class="file-path" type="text" placeholder="/path/to/report.pdf" autocomplete="off">
+          <div class="file-entry-note"><span>ⓘ</span><span data-i18n="browserPathNote">A browser file picker may hide the absolute path; paste it here for real mode.</span></div>
+        </section>
+        <div class="native-note"><strong data-i18n="nativeFuture">Native Telegram desktop integration</strong><span data-i18n="nativeFutureDetail">Future work — this isolated web MVP does not change the C++ client.</span></div>
+      </aside>
+    </section>
+  </main>
+  <input id="file-picker" class="visually-hidden" type="file">
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

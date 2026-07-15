@@ -1,0 +1,55 @@
+name: LingTai MVP checks
+
+on:
+  push:
+    paths:
+      - "lingtai-mvp/**"
+      - "apps/lingtai_workspace/**"
+      - "LINGTAI.md"
+      - ".github/workflows/lingtai-mvp.yml"
+  pull_request:
+    paths:
+      - "lingtai-mvp/**"
+      - "apps/lingtai_workspace/**"
+      - "LINGTAI.md"
+      - ".github/workflows/lingtai-mvp.yml"
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile and import checks
+        working-directory: lingtai-mvp
+        run: |
+          python -m compileall -q lingtai_mvp tests run.py
+          PYTHONPATH=. python -c "import lingtai_mvp; from lingtai_mvp.bridge import WorkspaceBridge; print(lingtai_mvp.__version__, WorkspaceBridge('demo').status()['connection'])"
+      - name: Unit tests
+        working-directory: lingtai-mvp
+        run: PYTHONPATH=. python -m unittest discover -s tests -v
+      - name: Static checks
+        working-directory: lingtai-mvp
+        run: |
+          test -s lingtai_mvp/static/index.html
+          test -s lingtai_mvp/static/styles.css
+          test -s lingtai_mvp/static/app.js
+          if command -v node >/dev/null 2>&1; then node --check lingtai_mvp/static/app.js; else echo "node unavailable; HTML/CSS presence checked"; fi
+
+  qt-shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt5 build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qtbase5-dev qt5-qmake
+      - name: Build and smoke native workspace
+        run: |
+          mkdir -p "$RUNNER_TEMP/lingtai-workspace-build"
+          cd "$RUNNER_TEMP/lingtai-workspace-build"
+          qmake "$GITHUB_WORKSPACE/apps/lingtai_workspace/lingtai_workspace.pro"
+          make -j2
+          QT_QPA_PLATFORM=offscreen ./lingtai_workspace --smoke
